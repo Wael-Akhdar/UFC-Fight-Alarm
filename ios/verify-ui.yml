@@ -1,0 +1,14 @@
+appId: com.waelakhdar.Ringside
+---
+- launchApp:
+    arguments:
+      mode: programme
+- extendedWaitUntil:
+    visible: "Voir les .* combats"
+    timeout: 15000
+- tapOn: "Voir les .* combats"
+- assertVisible: "Carte principale"
+- takeScreenshot: captures/carte
+- swipe:
+    direction: UP
+- takeScreenshot: captures/combats

@@ -19,3 +19,13 @@ wifi-backup-*.md
 .DS_Store
 Thumbs.db
 .vscode/
+
+# iOS / EAS
+xcuserdata/
+DerivedData/
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
+.expo/
+credentials.json

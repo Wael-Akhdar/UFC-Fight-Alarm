@@ -1,0 +1,13 @@
+name: Ringside Simulator
+jobs:
+  simulator:
+    type: build
+    image: latest
+    params:
+      platform: ios
+      builder: xcode
+      distribution: simulator
+      project_directory: ios
+      xcode_project_file: Ringside.xcodeproj
+      xcode_scheme: Ringside
+      xcode_configuration: Release

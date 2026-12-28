@@ -12,16 +12,23 @@ command = "cp src/logic.js public/logic.js"
 directory = "./public"
 binding = "ASSETS"
 
-# Cron désactivé : les notifs ntfy ont été retirées du site (le réveil se fait dans la page).
-# Pour le réactiver (ex. Pushover) : crons = ["* * * * *"]
+# Un seul planificateur persistant, en veille quand aucun combat n’est suivi.
 [triggers]
 crons = []
 
-# Mémoire des notifications déjà envoyées.
-# Crée-la avec :  npx wrangler kv namespace create STATE   puis colle l'id ici.
-[[kv_namespaces]]
-binding = "STATE"
-id = "f9dd4d3142ce4a52a797732a707d96de"
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "FightWatch"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FightWatch"]
 
 [vars]
-NTFY_URL = "https://ntfy.sh"
+VAPID_SUBJECT = "https://ufc-reveil.ufc-reveil.workers.dev"
+APNS_BUNDLE_ID = "com.waelakhdar.Ringside"
+
+[[ratelimits]]
+name = "SIGNUPS"
+namespace_id = "43100"
+simple = { limit = 12, period = 60 }

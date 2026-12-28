@@ -1,0 +1,2 @@
+# iCalendar requires CRLF on every platform.
+*.ics -text whitespace=cr-at-eol

@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Ringside",
+    "slug": "ringside-combat",
+    "owner": "wael-akhdar",
+    "version": "1.0.0",
+    "icon": "./ios/Ringside/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+    "platforms": [
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.waelakhdar.Ringside"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d567ff34-96a1-4b3d-a1e5-5f2ce90171bc"
+      }
+    }
+  }
+}

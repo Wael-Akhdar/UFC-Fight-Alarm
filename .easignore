@@ -1,0 +1,17 @@
+# Xcode + EAS configuration only
+worker/
+node_modules/
+.git/
+.expo/
+__pycache__/
+*.py
+*.md
+**/xcuserdata/
+**/DerivedData/
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+**/*.ipa
+.env*
+credentials.json
+tests/

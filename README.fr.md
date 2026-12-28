@@ -1,47 +1,34 @@
-# ⏰ UFC Réveil
+# Ringside
 
-Dors tranquille : ton téléphone sonne quand ton combat UFC arrive.
+[Programme](https://ufc-reveil.ufc-reveil.workers.dev/?lang=fr) · [TestFlight privé](https://appstoreconnect.apple.com/apps/6851796074/testflight/ios)
 
-Site : **https://ufc-reveil.ufc-reveil.workers.dev** (en français et en anglais : bouton FR/EN en haut à droite, ou `?lang=en`)
+## Activer un réveil sur iPhone
 
-Le site suit la carte en direct (API publique d'ESPN). L'alarme sonne **dès que le combat juste avant le tien est terminé**, environ 10 min avant les walkouts.
+Dans le programme, choisis une affiche ou recherche un combattant. Touche **Me réveiller pour ce combat**, puis **Autoriser** si ton iPhone te le demande.
 
-## Comment ça marche
+**Mes réveils** indique le nombre de combats encore à disputer avant le tien. Tu peux aussi y annuler un réveil. Si tu utilises encore une alarme à heure fixe d’une ancienne version, tu peux la remplacer par le suivi du direct.
 
-1. Ouvre le site sur ton téléphone et suis le guide « Avant de dormir », avec un onglet iPhone et un onglet Samsung/Android.
-2. Choisis ton combat → « ⏰ Me réveiller » → « Activer le réveil ici ».
-3. Branche le téléphone et laisse la page ouverte. L'écran passe en noir avec l'heure.
-4. Quand le combat d'avant se termine, une alarme sonne en boucle, avec l'écran qui clignote, jusqu'à ce que tu appuies sur STOP.
+### Quand le réveil sonne
 
-Le son passe par le lecteur média du navigateur, donc il sonne **même en silencieux et en Ne pas déranger**.
-La limite : la page doit rester ouverte et l'écran allumé. Si le téléphone se verrouille, le navigateur met la page en pause.
+- Sur les soirées UFC où le diffuseur détaille le déroulement des combats, Ringside suit la carte et attend l’entrée des combattants ou le début confirmé du combat.
+- Si la source publie uniquement des résultats, la fin confirmée du combat précédent dans la même partie de la soirée déclenche le signal.
+- En ouverture ou après une pause entre deux parties de la soirée, Ringside attend l’entrée des combattants ou le début confirmé du combat. Ce signal sert aussi de secours si le résultat précédent manque.
+- L’heure affichée est une estimation locale. Un dépassement de cette heure ne déclenche rien. Les affiches marquées **Programme seul** n’ont pas de source de résultats suffisante pour proposer le réveil.
 
-### Réglages importants
+### Vérifier la sonnerie
 
-| | iPhone | Samsung |
-|---|---|---|
-| Écran toujours allumé | Réglages → Luminosité et affichage → Verrouillage automatique → **Jamais** | La page le fait seule (Chrome / Samsung Internet). En plus : Paramètres → Affichage → Mise en veille de l'écran → 10 minutes |
-| Économie d'énergie | Réglages → Batterie → Mode économie d'énergie → **désactivé** (sinon verrouillage forcé à 30 s) | Paramètres → Batterie → Économie d'énergie → **désactivé** |
-| Volume | Monte le son pendant le test d'alarme | Volume « Multimédia », à monter pendant le test d'alarme |
+Sur iOS 26 ou plus récent, ouvre **Mes réveils** et touche **Tester le réveil**, puis verrouille l’iPhone sans forcer la fermeture de Ringside. Le serveur envoie le signal de test après environ 20 secondes. Une fois le signal reçu, Ringside demande à AlarmKit de faire sonner l’iPhone trois secondes plus tard. Vérifie que le réveil s’affiche et qu’il faut l’arrêter. Si le signal n’est pas arrivé après 90 secondes, l’application te le signale au retour.
 
-## Déployer / développer
+Le résultat doit être publié et l’iPhone doit avoir une connexion. [iOS peut retarder l’exécution en arrière-plan](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didreceiveremotenotification:fetchcompletionhandler:)). Une alerte sonore de secours de huit secondes dépend des réglages de son et de concentration. Seul le réveil [AlarmKit](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit) peut sonner en mode silencieux.
 
-```bash
-cd worker
-npm install
-npx wrangler deploy        # met le site en ligne
-npm test                   # tests de la logique d'alerte
-npm run dev                # site en local sur http://localhost:8787
-```
+## Site web
 
-- `public/index.html` : le site, avec le réveil intégré
-- `src/index.js` : endpoint `/api/events` (carte ESPN + heures estimées)
-- `src/logic.js` : parsing ESPN, estimations, et logique d'alertes côté serveur. Elle n'est plus utilisée depuis que le cron est coupé, mais elle est gardée pour d'éventuelles notifs (Pushover).
+Le navigateur doit rester au premier plan, écran allumé et volume multimédia audible. Les autorisations et les contraintes du navigateur sont distinctes de celles de l’application iPhone.
 
-## Script local (`ufc_reveil.py`)
+## Programme
 
-Une version en ligne de commande, sans dépendance, qui fait sonner le PC (et envoie une notif ntfy si tu donnes un topic).
+Les cartes UFC et PFL proviennent d’ESPN. La boxe, le kick-boxing et le muay-thaï sont renseignés dans [le calendrier](worker/src/calendar.js). Les dates sont en UTC et les écrans convertissent les heures dans le fuseau du téléphone.
 
-```bash
-python3 ufc_reveil.py --combattant gane
-```
+Le combat du 24 décembre 2026 entre Jake Paul et Cédric Doumbè reste dans les archives du calendrier et les scénarios de test. [MMA Fighting](https://www.mmafighting.com/boxing/527791/paul-vs-doumbe-results-live-updates-of-the-undercard-and-main-event-boxing) a publié les résultats. La page d’accueil privilégie les prochaines affiches.
+
+[Guide technique](README.md) · [Tests iOS](tests/ios/README.md) · [Illustrations](ARTWORK.md)

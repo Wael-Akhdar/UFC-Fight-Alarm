@@ -1,0 +1,21 @@
+name: Ringside TestFlight interne
+jobs:
+  archive:
+    type: build
+    image: latest
+    params:
+      platform: ios
+      builder: xcode
+      distribution: store
+      app_identifier: com.waelakhdar.Ringside
+      project_directory: ios
+      xcode_project_file: Ringside.xcodeproj
+      xcode_scheme: Ringside
+      xcode_configuration: Release
+      auto_increment: true
+  testflight:
+    type: submit
+    needs: [archive]
+    params:
+      build_id: ${{ needs.archive.outputs.build_id }}
+      profile: production

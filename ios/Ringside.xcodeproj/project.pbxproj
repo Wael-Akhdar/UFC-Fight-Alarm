@@ -1,0 +1,374 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		049C1F80DB285545A2B8A721 /* Wake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D5B8698AA42A1F18B0C3BD /* Wake.swift */; };
+		51F3ADDEAF56FA2680FAF32F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6091B926503CF5DED934702 /* Foundation.framework */; };
+		646FFEF44C6EFCA6368145BE /* Programme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 135A056745FE7BC8239A1625 /* Programme.swift */; };
+		8414732E418F895460ACEAD8 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A20708C5FDF41E2DB299CE /* Design.swift */; };
+		860CD2164E0AD7DBBF56D668 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A4A3ABCB4CAB1424802228 /* Models.swift */; };
+		9853516D8C03099496B1330F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 022BF4A39E48E58DEF8CF34B /* Assets.xcassets */; };
+		B406561C3D6B4BF6814FA522 /* Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1325898FC0B72C9E5B8E8A /* Alerts.swift */; };
+		B4F603784A0BEDC18D702BD9 /* anton-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 370F39B611928322D5E6A930 /* anton-LICENSE.txt */; };
+		BD705844DA9E75268DAFCEF8 /* RingPulse.wav in Resources */ = {isa = PBXBuildFile; fileRef = 90BDC6E588EBE293CE341DE4 /* RingPulse.wav */; };
+		BE3A0ACB067D1CA775FBE9F9 /* RingsideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21745C5FE3FE751BC7F4E8A3 /* RingsideApp.swift */; };
+		EF7E797C2FBB5666BF176E85 /* Anton-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1E8AAB45EC6BCE2FDC97AD5E /* Anton-Regular.ttf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		022BF4A39E48E58DEF8CF34B /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		135A056745FE7BC8239A1625 /* Programme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Programme.swift; sourceTree = "<group>"; };
+		1E8AAB45EC6BCE2FDC97AD5E /* Anton-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "Anton-Regular.ttf"; sourceTree = "<group>"; };
+		21745C5FE3FE751BC7F4E8A3 /* RingsideApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RingsideApp.swift; sourceTree = "<group>"; };
+		370F39B611928322D5E6A930 /* anton-LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "anton-LICENSE.txt"; sourceTree = "<group>"; };
+		60A20708C5FDF41E2DB299CE /* Design.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		64F24C7811D8265E872685C4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		80A4A3ABCB4CAB1424802228 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		87D5B8698AA42A1F18B0C3BD /* Wake.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Wake.swift; sourceTree = "<group>"; };
+		90BDC6E588EBE293CE341DE4 /* RingPulse.wav */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.wav; path = RingPulse.wav; sourceTree = "<group>"; };
+		BF745809237761250B3E0D02 /* Ringside.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Ringside.entitlements; sourceTree = "<group>"; };
+		C6091B926503CF5DED934702 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		E5254A5C5EC5B50118A3F5D3 /* Ringside.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ringside.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF1325898FC0B72C9E5B8E8A /* Alerts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Alerts.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		34848AC751FFE4B2B9AD6698 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51F3ADDEAF56FA2680FAF32F /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		07747C3206C3DE0A1EEB2530 = {
+			isa = PBXGroup;
+			children = (
+				B2164AF413DAD442E2BF88A8 /* Products */,
+				314D4BEF79944480DE905A26 /* Frameworks */,
+				A53B84D1C32A946D2F06B970 /* Ringside */,
+			);
+			sourceTree = "<group>";
+		};
+		22BD00239C0059B501AA83D6 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C6091B926503CF5DED934702 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		314D4BEF79944480DE905A26 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				22BD00239C0059B501AA83D6 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A53B84D1C32A946D2F06B970 /* Ringside */ = {
+			isa = PBXGroup;
+			children = (
+				FF1325898FC0B72C9E5B8E8A /* Alerts.swift */,
+				80A4A3ABCB4CAB1424802228 /* Models.swift */,
+				21745C5FE3FE751BC7F4E8A3 /* RingsideApp.swift */,
+				022BF4A39E48E58DEF8CF34B /* Assets.xcassets */,
+				BF745809237761250B3E0D02 /* Ringside.entitlements */,
+				64F24C7811D8265E872685C4 /* Info.plist */,
+				1E8AAB45EC6BCE2FDC97AD5E /* Anton-Regular.ttf */,
+				370F39B611928322D5E6A930 /* anton-LICENSE.txt */,
+				60A20708C5FDF41E2DB299CE /* Design.swift */,
+				135A056745FE7BC8239A1625 /* Programme.swift */,
+				87D5B8698AA42A1F18B0C3BD /* Wake.swift */,
+				90BDC6E588EBE293CE341DE4 /* RingPulse.wav */,
+			);
+			name = Ringside;
+			path = Ringside;
+			sourceTree = "<group>";
+		};
+		B2164AF413DAD442E2BF88A8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E5254A5C5EC5B50118A3F5D3 /* Ringside.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4A711C9E8B26C962FA740F7B /* Ringside */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4C086F41FCDFBE853B08671 /* Build configuration list for PBXNativeTarget "Ringside" */;
+			buildPhases = (
+				C542A457A92233DF4539A086 /* Sources */,
+				34848AC751FFE4B2B9AD6698 /* Frameworks */,
+				EB3F62D5592FDF5AE8B08517 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ringside;
+			productName = Ringside;
+			productReference = E5254A5C5EC5B50118A3F5D3 /* Ringside.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C23C259798D3E5B09E53EA4D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 200D44B4ABD5E030488D993D /* Build configuration list for PBXProject "Ringside" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				fr,
+			);
+			mainGroup = 07747C3206C3DE0A1EEB2530;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = B2164AF413DAD442E2BF88A8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4A711C9E8B26C962FA740F7B /* Ringside */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EB3F62D5592FDF5AE8B08517 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9853516D8C03099496B1330F /* Assets.xcassets in Resources */,
+				EF7E797C2FBB5666BF176E85 /* Anton-Regular.ttf in Resources */,
+				B4F603784A0BEDC18D702BD9 /* anton-LICENSE.txt in Resources */,
+				BD705844DA9E75268DAFCEF8 /* RingPulse.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C542A457A92233DF4539A086 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B406561C3D6B4BF6814FA522 /* Alerts.swift in Sources */,
+				860CD2164E0AD7DBBF56D668 /* Models.swift in Sources */,
+				BE3A0ACB067D1CA775FBE9F9 /* RingsideApp.swift in Sources */,
+				8414732E418F895460ACEAD8 /* Design.swift in Sources */,
+				646FFEF44C6EFCA6368145BE /* Programme.swift in Sources */,
+				049C1F80DB285545A2B8A721 /* Wake.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		020DF089A01BD131859FE3B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Ringside/Ringside.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Ringside/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.waelakhdar.Ringside;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2F8DCC77AAE9692972E0D7F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CCB1020D58C0B3A30B98DB97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Ringside/Ringside.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Ringside/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.waelakhdar.Ringside;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		EECCABB3A0F3BC2C733FB520 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		200D44B4ABD5E030488D993D /* Build configuration list for PBXProject "Ringside" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EECCABB3A0F3BC2C733FB520 /* Debug */,
+				2F8DCC77AAE9692972E0D7F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4C086F41FCDFBE853B08671 /* Build configuration list for PBXNativeTarget "Ringside" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				020DF089A01BD131859FE3B0 /* Release */,
+				CCB1020D58C0B3A30B98DB97 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C23C259798D3E5B09E53EA4D /* Project object */;
+}

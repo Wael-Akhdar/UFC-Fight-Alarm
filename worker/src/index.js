@@ -1,79 +1,131 @@
-import { parseEvent, step, withEstimates } from "./logic.js";
+import { calendar } from "./calendar.js";
+import { capabilities, validTarget } from "./push.js";
+import { makeWatch } from "./watch.js";
+export { FightWatch } from "./watch.js";
 
-// ESPN bloque une partie des requêtes venant de Cloudflare (403) : on essaie plusieurs hôtes.
-const ESPN_HOSTS = ["https://site.api.espn.com", "https://site.web.api.espn.com"];
-const ESPN_PATH = "/apis/site/v2/sports/mma/ufc/scoreboard";
-const DAY = 86400000;
-const ymd = (ms) => new Date(ms).toISOString().slice(0, 10).replaceAll("-", "");
-
-async function fetchEvents(fromMs, toMs, cacheTtl = 0) {
-  let last;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const host = ESPN_HOSTS[attempt % ESPN_HOSTS.length];
-    try {
-      const r = await fetch(`${host}${ESPN_PATH}?dates=${ymd(fromMs)}-${ymd(toMs)}`, {
-        headers: { "User-Agent": "Mozilla/5.0 (compatible; ufc-reveil/1.0)", Accept: "application/json" },
-        cf: cacheTtl ? { cacheTtlByStatus: { "200-299": cacheTtl, "300-599": 0 } } : undefined,
-      });
-      if (!r.ok) throw new Error(`ESPN ${r.status}`);
-      const d = await r.json();
-      return (d.events || []).map(parseEvent).filter((e) => e.fights.length);
-    } catch (e) { last = e; }
-  }
-  throw last;
-}
-
-async function publish(env, n) {
-  const r = await fetch(env.NTFY_URL || "https://ntfy.sh", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(n),
-  });
-  if (!r.ok) console.log("ntfy", r.status, await r.text());
-}
-
-/** Le cron : surveille les événements d'hier à demain et envoie les alertes. */
-export async function run(env, now = Date.now()) {
-  const events = await fetchEvents(now - DAY, now + DAY);
-  const log = [];
-  for (const ev of events) {
-    const first = Math.min(...ev.fights.map((f) => Date.parse(f.date)));
-    const allPre = ev.fights.every((f) => f.state === "pre");
-    if (allPre && first - now > 2 * 3600 * 1000) continue; // trop tôt, rien à faire
-
-    const key = `ev:${ev.id}`;
-    const prev = await env.STATE.get(key, "json");
-    const { state, notes } = step(prev, ev, now);
-    for (const n of notes) await publish(env, n);
-    if (JSON.stringify(state) !== JSON.stringify(prev))
-      await env.STATE.put(key, JSON.stringify(state), { expirationTtl: 4 * DAY / 1000 });
-    log.push({ event: ev.name, notes: notes.map((n) => `${n.topic} p${n.priority} ${n.title}`) });
-  }
-  return log;
-}
-
-const json = (data, extra = {}, status = 200) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", ...extra },
+const json = (data, status = 200) =>
+  Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+const scheduler = (env) => env.LIVE.get(env.LIVE.idFromName("ringside"));
+const forward = (env, method, data) =>
+  scheduler(env).fetch("https://scheduler.internal/", {
+    method,
+    body: JSON.stringify(data),
   });
 
-export default {
-  async fetch(req, env) {
-    const url = new URL(req.url);
-    if (url.pathname === "/api/events") {
-      try {
-        const now = Date.now();
-        const events = (await fetchEvents(now - DAY, now + 45 * DAY, 30)).map((e) => withEstimates(e, now));
-        return json({ now, events }, { "Cache-Control": "public, max-age=30" });
-      } catch (e) {
-        return json({ error: String(e) }, {}, 502);
+async function alerts(req, env, ctx) {
+  if (
+    !req.headers.get("Content-Type")?.startsWith("application/json") ||
+    Number(req.headers.get("Content-Length")) > 4096
+  )
+    return json({}, 400);
+  const text = await req.text();
+  if (text.length > 4096) return json({}, 400);
+  let input;
+  try {
+    input = JSON.parse(text);
+  } catch {
+    return json({}, 400);
+  }
+  if (req.method === "DELETE" && typeof input?.id === "string" && /^[a-f0-9-]{36}$/i.test(input.id))
+    return forward(env, "DELETE", { id: input.id });
+  if (req.method !== "POST" || typeof input?.fight !== "string" || !validTarget(input.target))
+    return json({}, 400);
+  const ip = req.headers.get("CF-Connecting-IP") || "local";
+  if (env.SIGNUPS && !(await env.SIGNUPS.limit({ key: ip })).success) return json({}, 429);
+  const config = capabilities(env);
+  if (!(input.target.channel === "web" ? config.vapid : config.apns)) return json({}, 503);
+  const now = Date.now();
+  // The phone normally enrolls right after reading the programme. Reuse exactly
+  // the same non-expired snapshot. The scheduler always rechecks live results.
+  const { events } =
+    input.fight === "test"
+      ? { events: [] }
+      : await snapshot(req, env, ctx, now).then((entry) => JSON.parse(entry.body));
+  const watch = makeWatch(input, events, now);
+  return watch ? forward(env, "POST", watch) : json({}, 409);
+}
+
+export function lifetime({ missing, now, events }) {
+  if (missing.length || events.some((e) => e.stale)) return 4;
+  return events.some(
+    (e) =>
+      e.tracking === "results" &&
+      (e.fights.some((f) => f.signal === "live" || f.signal === "next") ||
+        (Date.parse(e.date) < now + (e.league === "PFL" ? 5 : 1.5) * 3600000 &&
+          now < Date.parse(e.date) + 12 * 3600000)),
+  )
+    ? 4
+    : 60;
+}
+
+// The edge and the client share one expiry. A cached snapshot must never get
+// another full TTL when a browser or phone revalidates it.
+let recent;
+async function snapshot(req, env, ctx, now) {
+  const cache = globalThis.caches?.default;
+  const key = new Request(new URL("/api/events/ringside-4", req.url));
+  let entry = recent;
+  if (!entry || entry.expires <= now) {
+    const hit = await cache?.match(key).catch(() => null);
+    if (hit && Number(hit.headers.get("X-Expires")) > now)
+      entry = {
+        expires: Number(hit.headers.get("X-Expires")),
+        tag: hit.headers.get("ETag"),
+        body: await hit.text(),
+      };
+    else {
+      const data = await calendar(now);
+      const ttl = lifetime(data);
+      const body = JSON.stringify({ ...data, ...capabilities(env) });
+      const tag = `W/"ringside-${now}"`;
+      entry = { body, tag, expires: now + ttl * 1000 };
+      if (cache && ctx && !data.missing.length) {
+        ctx.waitUntil(
+          cache
+            .put(
+              key,
+              new Response(body, {
+                headers: {
+                  "Cache-Control": "public, max-age=" + ttl,
+                  ETag: tag,
+                  "X-Expires": String(entry.expires),
+                },
+              }),
+            )
+            .catch(() => {}),
+        );
       }
     }
-    return env.ASSETS ? env.ASSETS.fetch(req) : new Response("Not found", { status: 404 });
-  },
+    if (!recent || recent.expires < entry.expires) recent = entry;
+  }
+  return entry;
+}
 
-  async scheduled(_ctrl, env, ctx) {
-    ctx.waitUntil(run(env).then((l) => l.forEach((x) => x.notes.length && console.log(JSON.stringify(x)))));
+async function programme(req, env, ctx) {
+  const entry = await snapshot(req, env, ctx, Date.now());
+  const age = Math.max(0, Math.floor((entry.expires - Date.now()) / 1000));
+  const headers = {
+    "Content-Type": "application/json; charset=UTF-8",
+    "Cache-Control": `public, max-age=${age}, must-revalidate`,
+    ETag: entry.tag,
+  };
+  const match = req.headers
+    .get("If-None-Match")
+    ?.split(",")
+    .map((t) => t.trim())
+    .includes(entry.tag);
+  return new Response(match || req.method === "HEAD" ? null : entry.body, {
+    status: match ? 304 : 200,
+    headers,
+  });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const { pathname } = new URL(req.url);
+    if (pathname === "/api/events")
+      return ["GET", "HEAD"].includes(req.method) ? programme(req, env, ctx) : json({}, 405);
+    if (pathname === "/api/alerts") return alerts(req, env, ctx);
+    return env.ASSETS.fetch(req);
   },
 };

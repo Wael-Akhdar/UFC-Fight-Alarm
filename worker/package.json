@@ -3,15 +3,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --test-scheduled",
+    "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "check:push": "node scripts/check-push.mjs",
+    "check:live": "node scripts/check-live.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261217.1",
     "wrangler": "^4.40.0"
   },
   "allowScripts": {
-    "workerd@1.20261113.1": true,
+    "workerd@1.20261217.1": true,
     "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0",
+    "jose": "^6.3.1"
   }
 }

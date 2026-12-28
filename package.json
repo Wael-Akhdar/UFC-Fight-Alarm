@@ -1,0 +1,11 @@
+{
+  "name": "ringside",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix worker test",
+    "ios:check": "npx --yes eas-cli@28.5.0 workflow:run check-ios.yml --wait",
+    "ios:beta": "npx --yes eas-cli@28.5.0 workflow:run testflight.yml --wait",
+    "ios:ui": "npx --yes eas-cli@28.5.0 workflow:run ui-ios.yml --wait"
+  }
+}
